@@ -26,8 +26,8 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
@@ -37,10 +37,10 @@
     <link rel="stylesheet" type="text/css" href="../../_static/plr_cards.css?v=ed9dfa64" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
     <script src="../../_static/documentation_options.js?v=3ce10a4d"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
@@ -50,7 +50,7 @@
     <script src="../../_static/plr_devices.js?v=ba1a2da2"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api/_autosummary/pylabrobot.formulatrix.mantis.driver.features.pump.Pump.prime_chip';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://docs.pylabrobot.org/dev/_static/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
@@ -598,12 +598,13 @@ head. After a failure or a cancellation the head stays where it stopped, maybe i
 <p>The drops are <code class="docutils literal notranslate"><span class="pre">volume</span></code> as small then large drops; with <code class="docutils literal notranslate"><span class="pre">drop_detection</span></code> (a v4 only), the
 prime pump one cycle at a time until the drop sensor saw a drop in <code class="docutils literal notranslate"><span class="pre">consecutive_drops</span></code>
 cycles in a row. A v3 primes from idle only, whole large drops along a waste path at Z’s flag,
-as captured (<code class="docutils literal notranslate"><span class="pre">V3_CHIP_CHANGER_ROUTE</span></code> back). Every check runs before anything moves.</p>
+as captured (<code class="docutils literal notranslate"><span class="pre">V3_CHIP_CHANGER_ROUTE</span></code> back). Every check runs before anything moves but a
+carousel, turned to read its slot’s tag (a v3’s head first goes to idle from (15, 30)).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>chip_number</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – the chip slot; its chip is picked up first (<code class="docutils literal notranslate"><span class="pre">Arm.pick_up_chip</span></code>), a no-op when
-it is on the head, a swap when another is.</p></li>
+<li><p><strong>chip_number</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – the chip slot, or a carousel’s slot; its chip is picked up first
+(<code class="docutils literal notranslate"><span class="pre">Arm.pick_up_chip</span></code>), a no-op when it is on the head, a swap when another is.</p></li>
 <li><p><strong>volume</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> | </em><em>None</em>) – uL, more than 0, as whole small and large drops (<code class="docutils literal notranslate"><span class="pre">_get_pump_cycle</span></code>); None the
 default (<code class="docutils literal notranslate"><span class="pre">_get_default_volume</span></code>). None with <code class="docutils literal notranslate"><span class="pre">drop_detection</span></code>.</p></li>
 <li><p><strong>liquid_class</strong> (<a class="reference internal" href="pylabrobot.formulatrix.mantis.liquid_classes.MantisLiquidClass.html#pylabrobot.formulatrix.mantis.liquid_classes.MantisLiquidClass" title="pylabrobot.formulatrix.mantis.liquid_classes.base.MantisLiquidClass"><em>MantisLiquidClass</em></a><em> | </em><em>None</em>) – its prime pressures, drop delays and drop-detection waits; None the chip
@@ -731,8 +732,8 @@ whose drop-detection prime is captured (<code class="docutils literal notranslat
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -765,7 +766,7 @@ whose drop-detection prime is captured (<code class="docutils literal notranslat
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>
