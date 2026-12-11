@@ -26,8 +26,8 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
@@ -37,10 +37,10 @@
     <link rel="stylesheet" type="text/css" href="../../_static/plr_cards.css?v=ed9dfa64" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
     <script src="../../_static/documentation_options.js?v=3ce10a4d"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
@@ -50,7 +50,7 @@
     <script src="../../_static/plr_devices.js?v=ba1a2da2"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api/_autosummary/pylabrobot.formulatrix.mantis.driver.simulator.MantisSimulationArm.pick_up_chip';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://docs.pylabrobot.org/dev/_static/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
@@ -593,12 +593,15 @@
 <dd><p>Pick up the chip in a chip slot along the unit’s path into it, from wherever the head stands
 (a v3 from idle only), and return to idle, as captured. A chip on the head from another slot
 is placed back first, once this slot’s tag shows a chip; one from this slot stays.</p>
-<p>First the slot’s tag is read (<code class="docutils literal notranslate"><span class="pre">_check_chip_slot_tag</span></code>): the pick-up refuses an empty slot.
-The chip counts as on the head once the attach line has played, whatever fails after it.</p>
+<p>First the slot’s tag is read (<code class="docutils literal notranslate"><span class="pre">_check_chip_tag</span></code>): the pick-up refuses an empty slot.
+The chip counts as on the head once the attach line has played, whatever fails after it.
+A carousel’s slot is read over its reader with the head at idle, then turned to the head and
+held there while the carousel’s <code class="docutils literal notranslate"><span class="pre">pick_up_path</span></code> plays (<code class="docutils literal notranslate"><span class="pre">_move_through_chip_number</span></code>).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>chip_number</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em> | </em><a class="reference internal" href="pylabrobot.resources.formulatrix.mantis_chips.MantisChip.html#pylabrobot.resources.formulatrix.mantis_chips.MantisChip" title="pylabrobot.resources.formulatrix.mantis_chips.MantisChip"><em>MantisChip</em></a>) – the chip slot, 1 to 6, or the chip in one, by its spot in the resource model.</p></li>
+<li><p><strong>chip_number</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em> | </em><a class="reference internal" href="pylabrobot.resources.formulatrix.mantis_chips.MantisChip.html#pylabrobot.resources.formulatrix.mantis_chips.MantisChip" title="pylabrobot.resources.formulatrix.mantis_chips.MantisChip"><em>MantisChip</em></a>) – the chip slot, 1 to 6, or after them a carousel’s slot
+(<code class="docutils literal notranslate"><span class="pre">_get_carousel_slot</span></code>); or the chip on the head or in a chip slot’s spot.</p></li>
 <li><p><strong>with_model_updates</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) – play each segment on its own and pass the pose on after it, so the 3D
 model and the simulator follow the whole path; on a device up to 36% slower (design.md).</p></li>
 </ul>
@@ -712,8 +715,8 @@ model and the simulator follow the whole path; on a device up to 36% slower (des
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -746,7 +749,7 @@ model and the simulator follow the whole path; on a device up to 36% slower (des
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

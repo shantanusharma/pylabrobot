@@ -26,8 +26,8 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
@@ -37,10 +37,10 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/plr_cards.css?v=ed9dfa64" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
     <script src="../../../_static/documentation_options.js?v=3ce10a4d"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
@@ -50,7 +50,7 @@
     <script src="../../../_static/plr_devices.js?v=ba1a2da2"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/formulatrix/mantis/hello-world';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://docs.pylabrobot.org/dev/_static/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
@@ -713,6 +713,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../thermo_fisher/kingfisher/cli.html">Command-line tools</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../thermo_fisher/kingfisher/presto/hello-world.html">KingFisher Presto</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../thermo_fisher/kingfisher/flex/hello-world.html">KingFisher Flex</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../thermo_fisher/kingfisher/flex/events.html">Flex execution events</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../thermo_fisher/nanodrop_1000/index.html">Thermo Fisher NanoDrop 1000</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -730,6 +731,7 @@
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Machine-Agnostic Features</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../../machine-agnostic-features/using-the-visualizer.html">Using the Visualizer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../machine-agnostic-features/asyncio.html">Concurrent device operations</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../machine-agnostic-features/using-trackers.html">Using Trackers</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../machine-agnostic-features/event-bus.html">EventBus</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../machine-agnostic-features/event-bus/machine-lifecycle.html">Machine lifecycle events</a></li>
@@ -818,7 +820,7 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="formulatrix-mantis">
 <h1>Formulatrix Mantis<a class="headerlink" href="#formulatrix-mantis" title="Link to this heading">#</a></h1>
-<p>The Mantis is a liquid dispenser from Formulatrix that dispenses through exchangeable chips. PyLabRobot connects to it, identifies it, reads its firmware versions, name, motors and pressure sensors, brings the arm and Z up (a v3 against its flags and along its calibrated route to idle), moves the nozzle in the deck frame, parks it from any zone and moves the head into the waste and either wash position (v4), locks and unlocks the plate clamp (pneumatic or motor), reads which chip sits in each input slot, and shows colours on a v4’s LED bar. The separate LC3 carousel is homed, rotated to an absolute angle and turned to a calibrated chip slot. Nothing in this driver switches the pump on or opens a valve.</p>
+<p>The Mantis is a liquid dispenser from Formulatrix that dispenses through exchangeable chips. PyLabRobot connects to it, identifies it, reads its firmware versions, name, motors and pressure sensors, brings the arm and Z up (a v3 against its flags and along its calibrated route to idle), moves the nozzle in the deck frame, parks it from any zone and moves the head into the waste and either wash position (v4), locks and unlocks the plate clamp (pneumatic or motor), reads which chip sits in each input slot, and shows colours on a v4’s LED bar. Each declared LC3 carousel is homed, rotated to an absolute angle or a calibrated chip slot, reads a slot’s chip with its own RFID reader and serves a v3’s chip pick-ups and placements, turning only with the head at idle. Nothing in this driver switches the pump on or opens a valve.</p>
 <div class="plr-device-card" id="device-formulatrix-mantis">
   <div class="plr-device-card__head">
     <div>
@@ -868,7 +870,7 @@
 <td><p>v3 pneumatic lock/release with air-pump restoration; v4 motor clamp with adjustable levels</p></td>
 </tr>
 <tr class="row-odd"><td><p>LC3 carousel</p></td>
-<td><p>separate USB controller; home, rotate to an angle, select a calibrated chip slot</p></td>
+<td><p>up to two, each its own USB device, declared in the unit configuration; home, rotate to an angle, select a calibrated chip slot, read a slot’s chip, a v3’s chip pick-up and placement by chip number; turns only with the head at idle</p></td>
 </tr>
 <tr class="row-even"><td><p>RFID</p></td>
 <td><p>the chip in each input slot: serial, chip type, date of manufacture</p></td>
@@ -897,7 +899,7 @@
 <section id="physical-setup">
 <h2>Physical setup<a class="headerlink" href="#physical-setup" title="Link to this heading">#</a></h2>
 <ol class="arabic simple">
-<li><p>Connect the <strong>main Mantis USB cable</strong> to the computer and switch the Mantis on. Its USB product name is <code class="docutils literal notranslate"><span class="pre">Mantis</span></code>. The LC3 carousel has a separate connection named <code class="docutils literal notranslate"><span class="pre">LC3</span></code>; it cannot control the arm, even though it shares the same USB VID/PID. The driver filters for <code class="docutils literal notranslate"><span class="pre">Mantis</span></code>.</p></li>
+<li><p>Connect the <strong>main Mantis USB cable</strong> to the computer and switch the Mantis on. Its USB product name is <code class="docutils literal notranslate"><span class="pre">Mantis</span></code>. An LC3 carousel has a separate connection named <code class="docutils literal notranslate"><span class="pre">LC3</span></code>; it cannot control the arm, even though it shares the same USB VID/PID. The driver filters for <code class="docutils literal notranslate"><span class="pre">Mantis</span></code>, and for each declared carousel for <code class="docutils literal notranslate"><span class="pre">LC3</span></code> with its serial.</p></li>
 <li><p>Install the FTDI dependencies: <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;pylabrobot[ftdi]&quot;</span></code> (see <a class="reference internal" href="../../getting-started/installation.html"><span class="std std-doc">Installation</span></a>).</p></li>
 <li><p>Close any other software connected to the Mantis. If several Mantis units are connected, pass the main controller’s serial number as <code class="docutils literal notranslate"><span class="pre">device_id</span></code>.</p></li>
 </ol>
@@ -1337,29 +1339,39 @@ On a v3, setup seats the arms against their stops, backs off relative to their l
 </section>
 <section id="lc3-carousel">
 <h2>LC3 carousel<a class="headerlink" href="#lc3-carousel" title="Link to this heading">#</a></h2>
-<p>The LC3 chip carousel has its own USB cable and power supply. Connect it, close other software using it, and keep the Mantis head clear of its rotating area. <code class="docutils literal notranslate"><span class="pre">MantisCarousel</span></code> selects USB product <code class="docutils literal notranslate"><span class="pre">LC3</span></code> with the configured serial; it operates independently of the main Mantis. It positions the carousel but does not attach chips or coordinate the arm.</p>
-<p>Read this unit’s <code class="docutils literal notranslate"><span class="pre">Data/System/data.db</span></code>. The loader matches the serial number, saved mounting location and fitted carousel, and reads their calibration without changing the database. Supply your LC3 serial below. Missing calibration or motion settings are errors.</p>
+<p>A Mantis takes up to two LC3 chip carousels, one on each side. Each has its own USB cable (USB product <code class="docutils literal notranslate"><span class="pre">LC3</span></code>) and power supply; connect it and close other software using it. The driver builds a carousel from a <code class="docutils literal notranslate"><span class="pre">left_carousel</span></code> or <code class="docutils literal notranslate"><span class="pre">right_carousel</span></code> block of the declared configuration: the unit’s calibration from its <code class="docutils literal notranslate"><span class="pre">Data/System/data.db</span></code>, read without changing it. Supply your LC3’s serial below and add its block, by the side it is mounted on, to the file saved above.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pylabrobot.formulatrix</span><span class="w"> </span><span class="kn">import</span> <span class="n">CarouselConfiguration</span><span class="p">,</span> <span class="n">MantisCarousel</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">dataclasses</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pylabrobot.formulatrix</span><span class="w"> </span><span class="kn">import</span> <span class="n">CarouselConfiguration</span>
 
 <span class="n">carousel_config</span> <span class="o">=</span> <span class="n">CarouselConfiguration</span><span class="o">.</span><span class="n">from_oem_database</span><span class="p">(</span>
-  <span class="n">path</span><span class="o">=</span><span class="s2">"path/to/Data/System/data.db"</span><span class="p">,</span> <span class="n">device_id</span><span class="o">=</span><span class="s2">"L-000143"</span>
+  <span class="n">path</span><span class="o">=</span><span class="s2">"path/to/Data/System/data.db"</span><span class="p">,</span> <span class="n">device_id</span><span class="o">=</span><span class="s2">"your LC3 serial"</span>
 <span class="p">)</span>
-<span class="n">carousel</span> <span class="o">=</span> <span class="n">MantisCarousel</span><span class="p">(</span><span class="n">configuration</span><span class="o">=</span><span class="n">carousel_config</span><span class="p">)</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"my_mantis.json"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+  <span class="n">declared</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">file</span><span class="p">)</span>
+<span class="n">declared</span><span class="p">[</span><span class="s2">"left_carousel"</span><span class="p">]</span> <span class="o">=</span> <span class="n">dataclasses</span><span class="o">.</span><span class="n">asdict</span><span class="p">(</span><span class="n">carousel_config</span><span class="p">)</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"my_mantis.json"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+  <span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">declared</span><span class="p">,</span> <span class="n">file</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 </div>
-<p>Connect and read the firmware and travel limits. Setup does not move the carousel.</p>
+<p>Set the Mantis up again with that file. Setup opens the LC3, reads its firmware and travel limits and sets up its RFID reader; it does not turn the carousel. The visualizer started above keeps showing the first Mantis.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">await</span> <span class="n">carousel</span><span class="o">.</span><span class="n">setup</span><span class="p">()</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">await</span> <span class="n">mantis</span><span class="o">.</span><span class="n">stop</span><span class="p">()</span>
+<span class="n">mantis</span> <span class="o">=</span> <span class="n">Mantis</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"mantis"</span><span class="p">,</span> <span class="n">declared_configuration_json</span><span class="o">=</span><span class="s2">"my_mantis.json"</span><span class="p">)</span>
+<span class="k">await</span> <span class="n">mantis</span><span class="o">.</span><span class="n">setup</span><span class="p">()</span>
+<span class="n">carousel</span> <span class="o">=</span> <span class="n">mantis</span><span class="o">.</span><span class="n">left_carousel</span>
+<span class="n">carousel</span><span class="o">.</span><span class="n">firmware_version</span>
 </pre></div>
 </div>
 </div>
 </div>
-<p>Home the carousel before positioning it. <code class="docutils literal notranslate"><span class="pre">home()</span></code> does nothing when it is already homed without faults. Homing and positioning stop the motor on failure or cancellation.</p>
+<p>Home the carousel before positioning it. <code class="docutils literal notranslate"><span class="pre">home()</span></code> does nothing when it is already homed without faults. The carousel turns, homing included, only while the Mantis’s head reads at idle; otherwise nothing is sent. Homing and positioning stop the motor on failure or cancellation.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">await</span> <span class="n">carousel</span><span class="o">.</span><span class="n">home</span><span class="p">()</span>
@@ -1367,10 +1379,18 @@ On a v3, setup seats the arms against their stops, backs off relative to their l
 </div>
 </div>
 </div>
+<p>Read a slot’s chip: <code class="docutils literal notranslate"><span class="pre">request_tag(slot=...)</span></code> turns the slot over the LC3’s RFID reader and reads its tag, as <code class="docutils literal notranslate"><span class="pre">mantis.rfid.request_tag</span></code> reads an input slot’s. Once turned, the carousel’s angle is read back before the tag is read. A slot with no chip reads None; a read that does not complete raises rather than reading as empty. The carousel stays there.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">await</span> <span class="n">carousel</span><span class="o">.</span><span class="n">request_tag</span><span class="p">(</span><span class="n">slot</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
 <p>Select a chip slot, numbered from 1 through <code class="docutils literal notranslate"><span class="pre">carousel_config.capacity</span></code>. The angle includes the calibrated offset for slot 1. Speed is in degrees/s; omitted speed and acceleration use the unit’s configured rates.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">await</span> <span class="n">carousel</span><span class="o">.</span><span class="n">move_to_slot</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">speed</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">await</span> <span class="n">carousel</span><span class="o">.</span><span class="n">move_to_slot</span><span class="p">(</span><span class="n">slot</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">speed</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -1378,7 +1398,7 @@ On a v3, setup seats the arms against their stops, backs off relative to their l
 <p>Rotate to an absolute angle in degrees. Equivalent angles use the nearest permitted route, with the configured backlash compensation when approaching from a decreasing angle. Repeating the same position sends no movement command.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">await</span> <span class="n">carousel</span><span class="o">.</span><span class="n">move_to</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="n">speed</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">await</span> <span class="n">carousel</span><span class="o">.</span><span class="n">move_to</span><span class="p">(</span><span class="n">position</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span> <span class="n">speed</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -1391,22 +1411,34 @@ On a v3, setup seats the arms against their stops, backs off relative to their l
 </div>
 </div>
 </div>
-<p>Return to the unit’s configured idle angle.</p>
+<p>Return to the unit’s configured idle angle. The Mantis’s <code class="docutils literal notranslate"><span class="pre">stop()</span></code> stops each carousel where it stands and closes its links.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">await</span> <span class="n">carousel</span><span class="o">.</span><span class="n">move_to</span><span class="p">(</span><span class="n">carousel_config</span><span class="o">.</span><span class="n">idle_position</span><span class="p">,</span> <span class="n">speed</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">await</span> <span class="n">carousel</span><span class="o">.</span><span class="n">move_to</span><span class="p">(</span><span class="n">position</span><span class="o">=</span><span class="n">carousel_config</span><span class="o">.</span><span class="n">idle_position</span><span class="p">,</span> <span class="n">speed</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 </div>
-<p>Close the carousel link. <code class="docutils literal notranslate"><span class="pre">stop()</span></code> stops any motion and leaves it at its current angle. The main Mantis has a separate lifecycle.</p>
+<section id="a-carousel-s-chip">
+<span id="a-carousels-chip"></span><h3>A carousel’s chip<a class="headerlink" href="#a-carousel-s-chip" title="Link to this heading">#</a></h3>
+<p>The chip calls take a carousel’s chips too (a v3; a v4 refuses for now). Chip numbers after the six chip slots name the declared carousels’ slots: the <code class="docutils literal notranslate"><span class="pre">left_carousel</span></code> block’s from 7, then the <code class="docutils literal notranslate"><span class="pre">right_carousel</span></code> block’s, so 7 is the left carousel’s slot 1 (a numbering of PyLabRobot’s; the vendor’s software names it <code class="docutils literal notranslate"><span class="pre">L1</span></code>). A declared carousel that did not answer at setup leaves its numbers refused; they never shift to the other carousel. The carousel’s block needs its <code class="docutils literal notranslate"><span class="pre">pick_up_path</span></code>, the head’s path into the slot at the head, measured on the unit. The head must stand at idle; the carousel is homed and the slot’s tag read over the LC3’s reader (a read that does not complete refuses), then the slot is turned to the head; the head goes in only once the carousel reads homed and at that slot, and the carousel does not turn until the head is back at idle.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">await</span> <span class="n">carousel</span><span class="o">.</span><span class="n">stop</span><span class="p">()</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">await</span> <span class="n">mantis</span><span class="o">.</span><span class="n">pick_up_chip</span><span class="p">(</span><span class="n">chip_number</span><span class="o">=</span><span class="mi">7</span><span class="p">)</span>
+<span class="n">mantis</span><span class="o">.</span><span class="n">current_chip</span><span class="p">,</span> <span class="n">mantis</span><span class="o">.</span><span class="n">attached_chip</span>
 </pre></div>
 </div>
 </div>
 </div>
+<p><code class="docutils literal notranslate"><span class="pre">place_chip</span></code> places it back into its slot once the slot reads empty, along the path played backwards.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">await</span> <span class="n">mantis</span><span class="o">.</span><span class="n">place_chip</span><span class="p">(</span><span class="n">chip_number</span><span class="o">=</span><span class="mi">7</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
 </section>
 <section id="rfid">
 <h2>RFID<a class="headerlink" href="#rfid" title="Link to this heading">#</a></h2>
@@ -1613,7 +1645,10 @@ On a v3, setup seats the arms against their stops, backs off relative to their l
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dispensing-v4-and-v3">Dispensing (v4 and v3)</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lc3-carousel">LC3 carousel</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lc3-carousel">LC3 carousel</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-carousel-s-chip">A carousel’s chip</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rfid">RFID</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#led-bar">LED bar</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#events-and-the-sequencer">Events and the sequencer</a></li>
@@ -1659,8 +1694,8 @@ On a v3, setup seats the arms against their stops, backs off relative to their l
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1693,7 +1728,7 @@ On a v3, setup seats the arms against their stops, backs off relative to their l
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>
