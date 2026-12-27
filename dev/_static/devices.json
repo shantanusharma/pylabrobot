@@ -1951,7 +1951,12 @@
       "arm"
     ],
     "status": "basic",
-    "api_version": "v0",
+    "needs_hardware_testing": true,
+    "notes": "Pipetting with the LiHa was run on two EVOs with water. The delivered volumes were not measured.",
+    "api": "pylabrobot.tecan.evo.EVO",
+    "api_version": "v1",
+    "code_slug": "tecan/evo",
+    "doc_slug": "tecan/evo/hello-world",
     "manager": "https://discuss.pylabrobot.org/u/rickwierenga",
     "oem": "https://lifesciences.tecan.com/freedom-evo-platform"
   },
@@ -2208,6 +2213,22 @@
     "code_slug": "gyger/certus_flex",
     "doc_slug": "gyger/certus_flex/hello-world",
     "notes": "Plate plans, coordinated channels, calibration reuse, run controls, and maintenance. Angled FLEX8 tested over direct Ethernet; INCO server and other heads use offline fixtures."
+  },
+  {
+    "id": "zebra-ds2208",
+    "vendor": "Zebra",
+    "name": "DS2208",
+    "kind": "barcode scanner",
+    "capabilities": [
+      "barcode reading"
+    ],
+    "status": "basic",
+    "api": "pylabrobot.generic.SerialBarcodeScanner",
+    "api_version": "v1",
+    "code_slug": "generic/line_barcode_scanner",
+    "doc_slug": "generic/line-barcode-scanner/hello-world",
+    "oem": "https://www.zebra.com/us/en/products/scanners/general-purpose-handheld-scanners/ds2200-series/ds2208.html",
+    "notes": "Tested on one unit over USB CDC Host and SSI over USB CDC on macOS. Not tested: RS-232, Windows and Linux."
   },
   {
     "id": "ziath-datapaq",
